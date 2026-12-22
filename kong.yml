@@ -1,0 +1,14 @@
+_format_version: "3.0"
+services:
+  - name: tickets
+    url: http://127.0.0.1:8081
+    routes:
+      - name: sales
+        strip_path: false
+        paths: [/seats, /holds, /tickets, /release, /health]
+  - name: partners
+    url: http://127.0.0.1:8082
+    routes:
+      - name: sessions
+        strip_path: false
+        paths: [/sessions]

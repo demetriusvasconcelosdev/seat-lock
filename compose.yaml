@@ -1,0 +1,19 @@
+services:
+  db:
+    image: docker.io/library/mysql:8.4
+    environment:
+      MYSQL_DATABASE: lab
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: localdemo
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports: ["127.0.0.1:13306:3306"]
+  kong:
+    image: docker.io/library/kong:3.9
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /config/kong.yml
+      KONG_PROXY_LISTEN: 127.0.0.1:8080
+      KONG_ADMIN_LISTEN: "off"
+      KONG_STATUS_LISTEN: "off"
+    network_mode: host
+    volumes: ["./kong.yml:/config/kong.yml:ro"]

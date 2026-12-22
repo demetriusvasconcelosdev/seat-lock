@@ -1,238 +1,190 @@
 {
-    "openapi": "3.1.0",
-    "info": {
-        "title": "Plateia • Reservas",
-        "version": "1.0.0"
-    },
-    "paths": {
-        "/health": {
-            "get": {
-                "tags": [
-                    "Operação"
-                ],
-                "summary": "Verificar processo",
-                "operationId": "health_health_get",
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                }
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Plateia • Reservas",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Operação"
+        ],
+        "summary": "Verificar processo",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
             }
-        },
-        "/seats": {
-            "get": {
-                "summary": "Consultar mapa da sessão",
-                "operationId": "seats_seats_get",
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/holds": {
-            "post": {
-                "summary": "Reservar poltrona por 3 minutos",
-                "operationId": "hold_holds_post",
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Choice"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "responses": {
-                    "201": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/release": {
-            "post": {
-                "summary": "Liberar reserva sem compra",
-                "operationId": "release_release_post",
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Reservation"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/tickets": {
-            "post": {
-                "summary": "Confirmar compra simulada e emitir bilhete",
-                "operationId": "confirm_tickets_post",
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Reservation"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+          }
         }
+      }
     },
-    "components": {
-        "schemas": {
-            "Choice": {
-                "properties": {
-                    "seat": {
-                        "type": "string",
-                        "pattern": "^[A-E][1-8]$",
-                        "title": "Seat"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "seat"
-                ],
-                "title": "Choice"
-            },
-            "HTTPValidationError": {
-                "properties": {
-                    "detail": {
-                        "items": {
-                            "$ref": "#/components/schemas/ValidationError"
-                        },
-                        "type": "array",
-                        "title": "Detail"
-                    }
-                },
-                "type": "object",
-                "title": "HTTPValidationError"
-            },
-            "Reservation": {
-                "properties": {
-                    "token": {
-                        "type": "string",
-                        "maxLength": 32,
-                        "minLength": 32,
-                        "title": "Token"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "token"
-                ],
-                "title": "Reservation"
-            },
-            "ValidationError": {
-                "properties": {
-                    "loc": {
-                        "items": {
-                            "anyOf": [
-                                {
-                                    "type": "string"
-                                },
-                                {
-                                    "type": "integer"
-                                }
-                            ]
-                        },
-                        "type": "array",
-                        "title": "Location"
-                    },
-                    "msg": {
-                        "type": "string",
-                        "title": "Message"
-                    },
-                    "type": {
-                        "type": "string",
-                        "title": "Error Type"
-                    },
-                    "input": {
-                        "title": "Input"
-                    },
-                    "ctx": {
-                        "type": "object",
-                        "title": "Context"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "loc",
-                    "msg",
-                    "type"
-                ],
-                "title": "ValidationError"
+    "/seats": {
+      "get": {
+        "summary": "Consultar mapa da sessão",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
             }
+          }
         }
+      }
+    },
+    "/holds": {
+      "post": {
+        "summary": "Reservar poltrona por 3 minutos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Choice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito de estado ou chave"
+          }
+        }
+      }
+    },
+    "/release": {
+      "post": {
+        "summary": "Liberar reserva sem compra",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reservation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito de estado ou chave"
+          },
+          "404": {
+            "description": "Token desconhecido"
+          },
+          "410": {
+            "description": "Reserva expirada"
+          }
+        }
+      }
+    },
+    "/tickets": {
+      "post": {
+        "summary": "Confirmar compra simulada e emitir bilhete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reservation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito de estado ou chave"
+          },
+          "404": {
+            "description": "Token desconhecido"
+          },
+          "410": {
+            "description": "Reserva expirada"
+          }
+        }
+      }
+    },
+    "/sessions/jazz": {
+      "get": {
+        "summary": "Consultar preços do parceiro",
+        "responses": {
+          "200": {
+            "description": "Sessão e preços em centavos"
+          }
+        }
+      }
     }
+  },
+  "components": {
+    "schemas": {
+      "Choice": {
+        "properties": {
+          "seat": {
+            "type": "string",
+            "pattern": "^[A-E][1-8]$",
+            "title": "Seat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seat"
+        ],
+        "title": "Choice"
+      },
+      "Reservation": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 32,
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "Reservation"
+      }
+    }
+  }
 }
